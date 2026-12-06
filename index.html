@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IRIAM 2ヶ月ランクスケジュール</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(18px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-slide-up {
+      animation: slideUp 0.18s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 pb-14">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-4 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-rose-600 flex items-center justify-center text-white shadow-sm shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight truncate">IRIAM 2ヶ月ランクスケジュール</h1>
+          <p class="text-[11px] sm:text-xs text-blue-600 font-semibold truncate">残ポイント自動計算・プラン比較・スキパ上限管理</p>
+        </div>
+      </div>
+
+      <!-- Quick Action Buttons -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btn-export-open" type="button" class="p-2 sm:px-3 sm:py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold transition flex items-center gap-1.5" title="バックアップ / 復元">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+          </svg>
+          <span class="hidden sm:inline">バックアップ</span>
+        </button>
+        <button id="btn-clear-open" type="button" class="p-2 sm:px-3 sm:py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition flex items-center gap-1.5" title="リセット">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+          </svg>
+          <span class="hidden sm:inline">リセット</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-2.5 sm:px-6 pt-4 space-y-4">
+
+    <!-- 1. Plan A / Plan B Switcher Bar -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <!-- Plan Tabs -->
+        <div class="grid grid-cols-2 gap-2 flex-1">
+          <div id="tab-wrap-A" class="flex items-center rounded-xl border-2 p-1 transition">
+            <button id="btn-tab-A" type="button" class="flex-1 py-1.5 px-2.5 text-left rounded-lg font-extrabold text-sm flex items-center gap-1.5 truncate transition">
+              <span class="w-2.5 h-2.5 rounded-full bg-blue-600 shrink-0"></span>
+              <span id="label-plan-A" class="truncate">プランA</span>
+            </button>
+            <button id="btn-rename-A" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition shrink-0" title="プランAの名前を編集">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+              </svg>
+            </button>
+          </div>
+
+          <div id="tab-wrap-B" class="flex items-center rounded-xl border-2 p-1 transition">
+            <button id="btn-tab-B" type="button" class="flex-1 py-1.5 px-2.5 text-left rounded-lg font-extrabold text-sm flex items-center gap-1.5 truncate transition">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-600 shrink-0"></span>
+              <span id="label-plan-B" class="truncate">プランB</span>
+            </button>
+            <button id="btn-rename-B" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition shrink-0" title="プランBの名前を編集">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Copy Plan Actions -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-copy-A-to-B" type="button" class="flex-1 sm:flex-none px-3 py-2 rounded-xl bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 text-xs font-bold transition">
+            A→Bにコピー
+          </button>
+          <button id="btn-copy-B-to-A" type="button" class="flex-1 sm:flex-none px-3 py-2 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-700 text-xs font-bold transition">
+            B→Aにコピー
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Collapsible Initial Setup Panel (Shared between Plan A & B) -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <button id="toggle-setup-btn" type="button" class="w-full px-4 py-3 flex items-center justify-between bg-slate-50/70 hover:bg-blue-50/50 transition">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-6 h-6 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </span>
+          <span class="font-bold text-sm text-slate-800 shrink-0">初期設定（A/B共通）</span>
+          <span id="setup-summary-pill" class="hidden sm:inline-block text-xs bg-blue-100 text-blue-700 px-2.5 py-0.5 rounded-full font-semibold truncate"></span>
+        </div>
+        <svg id="setup-chevron" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+
+      <div id="setup-panel-body" class="hidden p-4 border-t border-slate-100">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div>
+            <label for="input-start-month" class="block text-xs font-semibold text-slate-600 mb-1">開始月 (2ヶ月表示)</label>
+            <input type="month" id="input-start-month" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm font-semibold text-slate-800 focus:border-blue-500 focus:bg-white focus:outline-none">
+          </div>
+          <div>
+            <label for="input-start-day" class="block text-xs font-semibold text-slate-600 mb-1">計算開始日 (1ヶ月目)</label>
+            <select id="input-start-day" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm font-semibold text-slate-800 focus:border-blue-500 focus:bg-white focus:outline-none"></select>
+          </div>
+          <div>
+            <label for="input-start-rank" class="block text-xs font-semibold text-slate-600 mb-1">開始ランク</label>
+            <select id="input-start-rank" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm font-bold text-blue-700 focus:border-blue-500 focus:bg-white focus:outline-none"></select>
+          </div>
+          <div>
+            <label for="input-start-score" class="block text-xs font-semibold text-slate-600 mb-1">開始時点スコア</label>
+            <select id="input-start-score" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm font-semibold text-slate-800 focus:border-blue-500 focus:bg-white focus:outline-none"></select>
+          </div>
+          <div>
+            <label for="input-start-cycle-day" class="block text-xs font-semibold text-slate-600 mb-1">メーター日数</label>
+            <select id="input-start-cycle-day" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm font-semibold text-slate-800 focus:border-blue-500 focus:bg-white focus:outline-none">
+              <option value="1">1日目 (残り7日)</option>
+              <option value="2">2日目 (残り6日)</option>
+              <option value="3">3日目 (残り5日)</option>
+              <option value="4">4日目 (残り4日)</option>
+              <option value="5">5日目 (残り3日)</option>
+              <option value="6">6日目 (残り2日)</option>
+              <option value="7">7日目 (残り1日)</option>
+            </select>
+          </div>
+          <div>
+            <label for="input-start-skip" class="block text-xs font-semibold text-slate-600 mb-1">開始時スキパ (上限10)</label>
+            <div class="flex items-center gap-1">
+              <button type="button" id="btn-start-skip-minus" class="w-8 h-[38px] rounded-xl border border-slate-200 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center justify-center shrink-0 transition">−</button>
+              <input type="number" id="input-start-skip" min="0" max="10" value="0" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-2 py-2 text-center text-sm font-bold text-blue-700 focus:border-blue-500 focus:bg-white focus:outline-none">
+              <button type="button" id="btn-start-skip-plus" class="w-8 h-[38px] rounded-xl border border-slate-200 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center justify-center shrink-0 transition">＋</button>
+            </div>
+          </div>
+          <div>
+            <label for="input-monthly-grant" class="block text-xs font-semibold text-slate-600 mb-1">毎月1日の自動付与</label>
+            <select id="input-monthly-grant" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm font-semibold text-slate-800 focus:border-blue-500 focus:bg-white focus:outline-none">
+              <option value="0">なし (個別入力のみ)</option>
+              <option value="1">毎月1日に +1枚</option>
+              <option value="2">毎月1日に +2枚</option>
+              <option value="3">毎月1日に +3枚</option>
+            </select>
+          </div>
+          <div>
+            <label for="input-week-start" class="block text-xs font-semibold text-slate-600 mb-1">カレンダー週始まり</label>
+            <select id="input-week-start" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm font-semibold text-slate-800 focus:border-blue-500 focus:bg-white focus:outline-none">
+              <option value="2">火曜始まり (イベ基準)</option>
+              <option value="1">月曜始まり</option>
+              <option value="0">日曜始まり</option>
+            </select>
+          </div>
+        </div>
+        <p class="mt-2.5 text-[11px] text-slate-500">
+          ※ 未設定の日は「未定（0pt仮定）」として計算されます。スキパはIRIAM仕様により所持上限10枚でキャップされ、超過分は「溢れ」として警告されます。
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. Collapsible Event Period Panel (Shared between Plan A & B) -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <button id="toggle-event-btn" type="button" class="w-full px-4 py-3 flex items-center justify-between bg-slate-50/70 hover:bg-rose-50/40 transition">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-6 h-6 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+            </svg>
+          </span>
+          <span class="font-bold text-sm text-slate-800 shrink-0">イベント期間設定（カラー帯表示）</span>
+          <span id="event-count-pill" class="text-xs bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full font-bold">0件</span>
+        </div>
+        <svg id="event-chevron" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+
+      <div id="event-panel-body" class="hidden p-4 border-t border-slate-100 space-y-3">
+        <!-- Event Add Form -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+          <div class="sm:col-span-4">
+            <label for="ev-name" class="block text-xs font-semibold text-slate-600 mb-1">イベント名</label>
+            <input type="text" id="ev-name" maxlength="20" placeholder="例: バナイベ、駅ポスガチ" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-800 focus:border-blue-500 focus:bg-white focus:outline-none">
+          </div>
+          <div class="grid grid-cols-2 gap-2 sm:col-span-5">
+            <div>
+              <label for="ev-start" class="block text-xs font-semibold text-slate-600 mb-1">開始日 (自動+6日)</label>
+              <input type="date" id="ev-start" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-2 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:border-blue-500 focus:bg-white focus:outline-none">
+            </div>
+            <div>
+              <label for="ev-end" class="block text-xs font-semibold text-slate-600 mb-1">終了日</label>
+              <input type="date" id="ev-end" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-2 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:border-blue-500 focus:bg-white focus:outline-none">
+            </div>
+          </div>
+          <div class="sm:col-span-3 flex items-center gap-1.5">
+            <button id="btn-ev-tue-mon" type="button" class="px-2.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold transition whitespace-nowrap" title="開始日を火曜〜翌週月曜に調整">
+              火〜月(7日)
+            </button>
+            <button id="btn-ev-add" type="button" class="flex-1 py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition whitespace-nowrap">
+              ＋ 追加
+            </button>
+          </div>
+        </div>
+
+        <!-- Color Picker -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-slate-600">帯カラー:</span>
+          <div id="ev-color-picker" class="flex items-center gap-2">
+            <button type="button" data-color="red" class="ev-color-btn w-6 h-6 rounded-full bg-rose-500 ring-2 ring-offset-2 ring-rose-500 transition" title="赤"></button>
+            <button type="button" data-color="pink" class="ev-color-btn w-6 h-6 rounded-full bg-pink-500 transition" title="ピンク"></button>
+            <button type="button" data-color="blue" class="ev-color-btn w-6 h-6 rounded-full bg-blue-600 transition" title="青"></button>
+            <button type="button" data-color="green" class="ev-color-btn w-6 h-6 rounded-full bg-emerald-500 transition" title="緑"></button>
+            <button type="button" data-color="purple" class="ev-color-btn w-6 h-6 rounded-full bg-purple-600 transition" title="紫"></button>
+            <button type="button" data-color="orange" class="ev-color-btn w-6 h-6 rounded-full bg-orange-500 transition" title="オレンジ"></button>
+          </div>
+        </div>
+
+        <!-- Registered Events List -->
+        <div id="event-list-container" class="space-y-1.5 pt-1">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Dashboard & Plan Comparison View -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 sm:p-4 space-y-3.5">
+      <!-- Active Plan Header -->
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <div class="flex items-center gap-2">
+          <span id="dash-active-badge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-blue-600 text-white">表示中: プランA</span>
+          <span class="text-xs font-semibold text-slate-500">2ヶ月シミュレーション結果</span>
+        </div>
+      </div>
+
+      <!-- Skip Pass Overflow Warning Banner (Dynamic) -->
+      <div id="dash-overflow-alert" class="hidden rounded-xl bg-amber-50 border border-amber-300 p-3 space-y-1.5">
+        <div class="flex items-center gap-2 text-amber-800 font-extrabold text-xs sm:text-sm">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+          <span id="dash-overflow-title">スキパ上限(10枚)溢れ警告</span>
+        </div>
+        <ul id="dash-overflow-list" class="text-xs text-amber-900 font-semibold space-y-0.5 pl-6 list-disc"></ul>
+      </div>
+
+      <!-- Active Plan Summary Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="col-span-2 sm:col-span-1 rounded-xl bg-gradient-to-br from-blue-50 to-slate-50 border border-blue-200/80 p-3 flex flex-col justify-center">
+          <span class="text-[11px] font-bold text-blue-700">2ヶ月後の到達予想</span>
+          <div class="mt-1 flex items-baseline gap-1.5 flex-wrap">
+            <span id="dash-start-rank" class="text-sm font-bold text-slate-500">B1</span>
+            <span class="text-blue-500 font-bold text-xs">→</span>
+            <span id="dash-end-rank" class="text-2xl font-extrabold text-blue-700">B1</span>
+            <span id="dash-end-score" class="text-[11px] font-bold text-blue-700 bg-white px-1.5 py-0.5 rounded-md border border-blue-100">+0pt</span>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-slate-50 border border-slate-200/70 p-3 flex flex-col justify-center">
+          <span class="text-[11px] font-semibold text-slate-500">昇格 / 維持 / ダウン</span>
+          <div class="mt-1 flex items-baseline gap-1.5 flex-wrap">
+            <span class="text-xs font-bold text-emerald-600">↑<span id="dash-up-count" class="text-base">0</span></span>
+            <span class="text-slate-300">/</span>
+            <span class="text-xs font-bold text-blue-600">維<span id="dash-keep-count" class="text-base">0</span></span>
+            <span class="text-slate-300">/</span>
+            <span class="text-xs font-bold text-rose-600">↓<span id="dash-down-count" class="text-base">0</span></span>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-slate-50 border border-slate-200/70 p-3 flex flex-col justify-center">
+          <span class="text-[11px] font-semibold text-slate-500">プラス日 (+2/+4/+6)</span>
+          <div class="mt-1 flex items-baseline gap-1.5 flex-wrap">
+            <span id="dash-plus-total" class="text-lg font-extrabold text-blue-600">0日</span>
+            <span id="dash-plus-breakdown" class="text-[10px] text-slate-500 font-medium">(+6:0 / +4:0 / +2:0)</span>
+          </div>
+        </div>
+
+        <div id="dash-skip-card" class="col-span-2 sm:col-span-1 rounded-xl bg-slate-50 border border-slate-200/70 p-3 flex flex-col justify-center transition">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[11px] font-semibold text-slate-600">🎫 スキパ最終残数</span>
+            <span id="dash-skip-shortage-badge" class="hidden px-1.5 py-0.5 rounded bg-rose-600 text-white text-[10px] font-extrabold">不足あり</span>
+          </div>
+          <div class="mt-1 flex items-baseline justify-between gap-1 flex-wrap">
+            <span id="dash-skip-final" class="text-xl font-extrabold text-slate-800">残 0枚</span>
+            <span id="dash-skip-detail" class="text-[10px] text-slate-500 font-semibold">使用0 / 付与0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Plan A vs Plan B Comparison Table -->
+      <div class="pt-1">
+        <div class="text-xs font-extrabold text-slate-700 mb-2 flex items-center gap-1.5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+          <span>プランA vs プランB 比較ビュー</span>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-slate-600">
+                <th class="py-2 px-2.5 font-bold whitespace-nowrap">プラン</th>
+                <th class="py-2 px-2.5 font-bold whitespace-nowrap">最終到達</th>
+                <th class="py-2 px-2.5 font-bold whitespace-nowrap">昇 / 維 / 降</th>
+                <th class="py-2 px-2.5 font-bold whitespace-nowrap">スキパ残</th>
+                <th class="py-2 px-2.5 font-bold whitespace-nowrap">使用</th>
+                <th class="py-2 px-2.5 font-bold whitespace-nowrap">溢れ</th>
+                <th class="py-2 px-2.5 font-bold whitespace-nowrap">不足日</th>
+              </tr>
+            </thead>
+            <tbody id="comparison-tbody" class="divide-y divide-slate-100 font-semibold">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Compact Legend -->
+      <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[11px] text-slate-600">
+        <span class="font-bold text-slate-500">凡例:</span>
+        <span class="inline-flex items-center gap-1"><span class="px-1.5 py-0.5 rounded bg-rose-600 text-white font-bold text-[10px]">+6</span></span>
+        <span class="inline-flex items-center gap-1"><span class="px-1.5 py-0.5 rounded bg-orange-500 text-white font-bold text-[10px]">+4</span></span>
+        <span class="inline-flex items-center gap-1"><span class="px-1.5 py-0.5 rounded bg-blue-600 text-white font-bold text-[10px]">+2</span></span>
+        <span class="inline-flex items-center gap-1"><span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white font-bold text-[10px]">+1</span></span>
+        <span class="inline-flex items-center gap-1"><span class="px-1.5 py-0.5 rounded bg-purple-600 text-white font-bold text-[10px]">SKIP</span> 消費-1</span>
+        <span class="inline-flex items-center gap-1"><span class="px-1.5 py-0.5 rounded bg-teal-100 text-teal-800 font-bold text-[10px]">🎫+1</span> 付与</span>
+        <span class="inline-flex items-center gap-1"><span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold text-[10px]">⚠️溢れ</span> 上限10超</span>
+        <span class="inline-flex items-center gap-1"><span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 font-bold text-[10px]">↓ダウン</span> 降格</span>
+      </div>
+    </section>
+
+    <!-- 5. Two-Month Calendar Container -->
+    <div id="calendars-container" class="space-y-5"></div>
+
+  </main>
+
+  <!-- Day Input Modal -->
+  <div id="day-modal" class="fixed inset-0 z-40 hidden items-end sm:items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl shadow-xl overflow-hidden animate-slide-up max-h-[92vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+        <button id="modal-prev-day" type="button" class="p-2 rounded-xl bg-white border border-slate-200 hover:bg-blue-50 text-slate-700 transition" title="前の日">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+
+        <div class="text-center min-w-0">
+          <div id="modal-date-title" class="text-base font-extrabold text-slate-900 truncate">2026年12月1日 (火)</div>
+          <div id="modal-rank-subtitle" class="text-xs font-bold text-blue-600 mt-0.5 truncate">B1 ランク・1日目 / 7日</div>
+        </div>
+
+        <div class="flex items-center gap-1">
+          <button id="modal-next-day" type="button" class="p-2 rounded-xl bg-white border border-slate-200 hover:bg-blue-50 text-slate-700 transition" title="次の日">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+          <button id="modal-close-btn" type="button" class="p-2 rounded-xl hover:bg-slate-200/60 text-slate-400 hover:text-slate-600 transition" title="閉じる">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-4 space-y-4 overflow-y-auto">
+        <!-- Day Status Summary -->
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-slate-500 font-semibold">スコア推移</span>
+            <span class="font-bold text-slate-700">
+              <span id="modal-score-before">+0 pt</span>
+              <span class="text-slate-400 mx-1">→</span>
+              <span id="modal-score-after" class="font-extrabold text-blue-700 text-sm">+0 pt</span>
+            </span>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-slate-500 font-semibold">🎫 スキパ残数 (上限10)</span>
+            <span class="font-bold text-slate-700">
+              <span id="modal-skip-before">0枚</span>
+              <span class="text-slate-400 mx-1">→</span>
+              <span id="modal-skip-after" class="font-extrabold text-purple-700 text-sm">0枚</span>
+            </span>
+          </div>
+          <div class="pt-1.5 border-t border-slate-200 flex items-center justify-between text-xs">
+            <span class="text-slate-500 font-semibold">残ポイント目安</span>
+            <span id="modal-remaining-info" class="font-bold text-slate-700">維持まで12 / 昇格まで18</span>
+          </div>
+          <div id="modal-overflow-banner" class="hidden rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-center bg-amber-100 text-amber-800 border border-amber-300"></div>
+          <div id="modal-event-banner" class="hidden rounded-lg px-2.5 py-1.5 text-xs font-bold text-center"></div>
+        </div>
+
+        <!-- Score Buttons -->
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-2">獲得予定スコア</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-score="0" class="score-btn py-2.5 rounded-xl border-2 font-extrabold text-sm transition flex flex-col items-center justify-center">
+              <span>クリア(0)</span>
+              <span class="text-[10px] font-medium opacity-75">未定/0pt</span>
+            </button>
+            <button type="button" data-score="1" class="score-btn py-2.5 rounded-xl border-2 font-extrabold text-sm transition flex flex-col items-center justify-center">
+              <span>+1</span>
+              <span class="text-[10px] font-medium opacity-80">微プラス</span>
+            </button>
+            <button type="button" data-score="2" class="score-btn py-2.5 rounded-xl border-2 font-extrabold text-sm transition flex flex-col items-center justify-center">
+              <span>+2</span>
+              <span class="text-[10px] font-medium opacity-80">プラス日</span>
+            </button>
+            <button type="button" data-score="4" class="score-btn py-2.5 rounded-xl border-2 font-extrabold text-sm transition flex flex-col items-center justify-center">
+              <span>+4</span>
+              <span class="text-[10px] font-medium opacity-80">ガチ日</span>
+            </button>
+            <button type="button" data-score="6" class="score-btn py-2.5 rounded-xl border-2 font-extrabold text-sm transition flex flex-col items-center justify-center">
+              <span>+6</span>
+              <span class="text-[10px] font-medium opacity-80">最大プラス</span>
+            </button>
+            <button type="button" data-score="SKIP" class="score-btn py-2.5 rounded-xl border-2 font-extrabold text-sm transition flex flex-col items-center justify-center">
+              <span>SKIP</span>
+              <span class="text-[10px] font-medium opacity-80">スキパ-1</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- One-Word Tag Selector -->
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold text-slate-700">🏷️ 一言タグ（カレンダー表示用）</label>
+            <button type="button" id="modal-tag-clear" class="text-[11px] font-bold text-slate-400 hover:text-rose-600 transition">タグ解除</button>
+          </div>
+          <div id="modal-preset-tags" class="flex flex-wrap gap-1.5">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="flex items-center gap-2 pt-1">
+            <input type="text" id="modal-custom-tag" maxlength="8" placeholder="カスタム一言タグ (8文字まで)" class="flex-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:border-blue-500 focus:outline-none">
+          </div>
+        </div>
+
+        <!-- Skip Pass Grant Section -->
+        <div class="rounded-xl bg-teal-50/50 border border-teal-200/80 p-3 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <label class="text-xs font-bold text-teal-900">🎫 この日のスキパ付与</label>
+            <span id="modal-auto-grant-note" class="hidden text-[10px] font-bold text-teal-700 bg-teal-100 px-2 py-0.5 rounded-full">毎月1日自動含む</span>
+          </div>
+          <div class="grid grid-cols-4 gap-1.5">
+            <button type="button" data-grant="0" class="grant-btn py-2 rounded-lg border font-bold text-xs transition">なし(0)</button>
+            <button type="button" data-grant="1" class="grant-btn py-2 rounded-lg border font-bold text-xs transition">+1枚</button>
+            <button type="button" data-grant="2" class="grant-btn py-2 rounded-lg border font-bold text-xs transition">+2枚</button>
+            <button type="button" data-grant="3" class="grant-btn py-2 rounded-lg border font-bold text-xs transition">+3枚</button>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-0.5">
+            <span class="text-[11px] font-semibold text-slate-600">任意枚数（個別付与）:</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="modal-grant-minus" class="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold text-sm flex items-center justify-center">−</button>
+              <input type="number" id="modal-grant-input" min="0" max="20" value="0" class="w-14 h-8 rounded-lg border border-slate-200 bg-white text-center text-sm font-bold text-teal-700 focus:border-teal-500 focus:outline-none">
+              <button type="button" id="modal-grant-plus" class="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold text-sm flex items-center justify-center">＋</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Memo Input -->
+        <div>
+          <label for="modal-memo-input" class="block text-xs font-bold text-slate-600 mb-1.5">配信メモ (任意)</label>
+          <input type="text" id="modal-memo-input" maxlength="25" placeholder="例: 21時〜ガチャ枠、ラスラン" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-800 focus:border-blue-500 focus:bg-white focus:outline-none">
+        </div>
+
+        <button id="modal-done-btn" type="button" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition">
+          完了してカレンダーに戻る
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rename Plan Modal (No native prompt()) -->
+  <div id="rename-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4">
+    <div class="bg-white w-full max-w-xs rounded-2xl shadow-xl overflow-hidden animate-slide-up p-4 space-y-3">
+      <h3 id="rename-modal-title" class="text-sm font-extrabold text-slate-800">プラン名を変更</h3>
+      <input type="text" id="rename-input" maxlength="16" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-800 focus:border-blue-500 focus:bg-white focus:outline-none" placeholder="プラン名を入力">
+      <div class="grid grid-cols-2 gap-2">
+        <button id="rename-cancel-btn" type="button" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">キャンセル</button>
+        <button id="rename-save-btn" type="button" class="py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backup / Restore Modal -->
+  <div id="backup-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-xl overflow-hidden animate-slide-up">
+      <div class="px-4 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <h2 class="text-sm font-extrabold text-slate-800">バックアップ / 復元 (JSON)</h2>
+        <button id="backup-close-btn" type="button" class="p-1.5 rounded-lg hover:bg-slate-200 text-slate-500">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-4 space-y-3">
+        <p class="text-xs text-slate-600 leading-relaxed">
+          プランA・プランB・初期設定・イベント期間をまとめてJSONファイルとして保存／復元できます。
+        </p>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-download-json" type="button" class="py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">
+            JSONファイルを保存
+          </button>
+          <label class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition text-center cursor-pointer">
+            JSONファイルから復元
+            <input type="file" id="input-import-file" accept=".json,application/json" class="hidden">
+          </label>
+        </div>
+        <textarea id="backup-json-area" rows="5" class="w-full rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-[11px] font-mono text-slate-700 focus:border-blue-500 focus:bg-white focus:outline-none"></textarea>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-copy-json" type="button" class="py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition">
+            テキストをコピー
+          </button>
+          <button id="btn-import-json" type="button" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+            テキストから復元
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clear Confirmation Modal -->
+  <div id="clear-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl shadow-xl overflow-hidden animate-slide-up p-5 space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-800">データのクリア</h3>
+          <p class="text-xs text-slate-500 mt-0.5">クリアする範囲を選択してください。</p>
+        </div>
+      </div>
+      <div class="space-y-2">
+        <button id="clear-active-plan-btn" type="button" class="w-full py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">現在表示中のプランのみクリア</button>
+        <button id="clear-all-btn" type="button" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">全データ（A/B・イベント含む）を初期化</button>
+        <button id="clear-cancel-btn" type="button" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">キャンセル</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * IRIAM 2ヶ月ランクスケジュール - メインロジック
+     * - プランA/B独立管理＋比較ビュー
+     * - スキパ上限10枚キャップ＆溢れ警告
+     * - 一言タグ（プリセット9種＋カスタム）
+     * - イベント期間カラー帯表示（火曜〜月曜補助付き）
+     */
+
+    const RANKS = ['D', 'C1', 'C2', 'C3', 'C4', 'C5', 'B1', 'B2', 'B3', 'A1', 'A2', 'A3', 'S1', 'S2', 'S3'];
+    const WEEKDAYS_JA = ['日', '月', '火', '水', '木', '金', '土'];
+    const STORAGE_KEY = 'iriam_2month_rank_schedule_v2';
+    const SKIP_MAX = 10;
+
+    // Preset One-Word Tags with visual styles
+    const PRESET_TAGS = [
+      { label: 'ガチ',     bg: 'bg-rose-600',    text: 'text-white' },
+      { label: 'プラ狙い', bg: 'bg-blue-600',    text: 'text-white' },
+      { label: '緩プラ',   bg: 'bg-sky-100',     text: 'text-sky-800' },
+      { label: '企画',     bg: 'bg-amber-100',   text: 'text-amber-800' },
+      { label: 'マイイベ', bg: 'bg-pink-100',    text: 'text-pink-800' },
+      { label: '配信休',   bg: 'bg-slate-200',   text: 'text-slate-700' },
+      { label: 'バナイベ', bg: 'bg-red-100',     text: 'text-red-800' },
+      { label: 'アニバ',   bg: 'bg-purple-100',  text: 'text-purple-800' },
+      { label: '雑談',     bg: 'bg-emerald-100', text: 'text-emerald-800' }
+    ];
+
+    // Event Color Map (6 colors)
+    const EVENT_COLORS = {
+      red:    { bar: 'bg-rose-500 text-white',    pill: 'bg-rose-100 text-rose-800 border-rose-200' },
+      pink:   { bar: 'bg-pink-500 text-white',    pill: 'bg-pink-100 text-pink-800 border-pink-200' },
+      blue:   { bar: 'bg-blue-600 text-white',    pill: 'bg-blue-100 text-blue-800 border-blue-200' },
+      green:  { bar: 'bg-emerald-500 text-white', pill: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
+      purple: { bar: 'bg-purple-600 text-white',  pill: 'bg-purple-100 text-purple-800 border-purple-200' },
+      orange: { bar: 'bg-orange-500 text-white',  pill: 'bg-orange-100 text-orange-800 border-orange-200' }
+    };
+
+    function getDefaultMonthStr() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function createDefaultState() {
+      return {
+        startMonth: getDefaultMonthStr(),
+        startDay: 1,
+        startRank: 'B1',
+        startScore: 0,
+        startCycleDay: 1,
+        startSkipCount: 0,
+        monthlyAutoGrant: 0,
+        weekStart: 2, // Tue
+        activePlan: 'A',
+        planNames: { A: 'プランA', B: 'プランB' },
+        plans: { A: {}, B: {} },
+        events: [] // { id, name, start, end, color }
+      };
+    }
+
+    let state = createDefaultState();
+    let simResults = { A: null, B: null };
+    let currentModalDate = null;
+    let selectedEventColor = 'red';
+    let renamingPlanKey = null;
+
+    // DOM References
+    const elStartMonth = document.getElementById('input-start-month');
+    const elStartDay = document.getElementById('input-start-day');
+    const elStartRank = document.getElementById('input-start-rank');
+    const elStartScore = document.getElementById('input-start-score');
+    const elStartCycleDay = document.getElementById('input-start-cycle-day');
+    const elStartSkip = document.getElementById('input-start-skip');
+    const elMonthlyGrant = document.getElementById('input-monthly-grant');
+    const elWeekStart = document.getElementById('input-week-start');
+    const elSetupSummaryPill = document.getElementById('setup-summary-pill');
+    const elCalendarsContainer = document.getElementById('calendars-container');
+
+    // Utilities
+    function formatDateKey(y, m, d) {
+      return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    }
+
+    function getDaysInMonth(y, m) {
+      return new Date(y, m, 0).getDate();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function addDaysStr(dateStr, daysToAdd) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + daysToAdd);
+      return formatDateKey(dt.getFullYear(), dt.getMonth() + 1, dt.getDate());
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'success'
+        ? 'bg-emerald-600 text-white'
+        : type === 'error'
+          ? 'bg-rose-600 text-white'
+          : 'bg-slate-900 text-white';
+      toast.className = `${bgClass} px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold flex items-center gap-2 pointer-events-auto animate-slide-up`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 250);
+      }, 2400);
+    }
+
+    // Storage
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state = {
+              ...createDefaultState(),
+              ...parsed,
+              planNames: { A: 'プランA', B: 'プランB', ...(parsed.planNames || {}) },
+              plans: {
+                A: (parsed.plans && parsed.plans.A) ? parsed.plans.A : {},
+                B: (parsed.plans && parsed.plans.B) ? parsed.plans.B : {}
+              },
+              events: Array.isArray(parsed.events) ? parsed.events : []
+            };
+          }
+        }
+      } catch (e) {
+        console.error('Load error:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('Save error:', e);
+      }
+    }
+
+    // Init Dropdowns
+    function initDropdowns() {
+      elStartRank.innerHTML = RANKS.map(r => `<option value="${r}">${r}</option>`).join('');
+      let scoreOpts = '';
+      for (let i = 0; i <= 17; i++) {
+        scoreOpts += `<option value="${i}">+${i} pt</option>`;
+      }
+      elStartScore.innerHTML = scoreOpts;
+
+      // Render preset tag buttons in modal
+      const presetWrap = document.getElementById('modal-preset-tags');
+      presetWrap.innerHTML = PRESET_TAGS.map(t => `
+        <button type="button" data-tag="${t.label}" class="tag-preset-btn px-2.5 py-1 rounded-lg text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-blue-50 transition">
+          ${t.label}
+        </button>
+      `).join('');
+
+      document.querySelectorAll('.tag-preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!currentModalDate) return;
+          const clickedTag = btn.dataset.tag;
+          const entries = state.plans[state.activePlan];
+          const curTag = (entries[currentModalDate] && entries[currentModalDate].tag) || '';
+          const nextTag = curTag === clickedTag ? '' : clickedTag;
+          updateEntry(currentModalDate, { tag: nextTag });
+        });
+      });
+    }
+
+    function updateStartDayOptions() {
+      const [y, m] = state.startMonth.split('-').map(Number);
+      const maxDays = getDaysInMonth(y, m);
+      if (state.startDay > maxDays) state.startDay = 1;
+      let html = '';
+      for (let d = 1; d <= maxDays; d++) {
+        const dow = WEEKDAYS_JA[new Date(y, m - 1, d).getDay()];
+        html += `<option value="${d}">${m}/${d} (${dow})〜</option>`;
+      }
+      elStartDay.innerHTML = html;
+      elStartDay.value = String(state.startDay);
+    }
+
+    function syncInputsFromState() {
+      elStartMonth.value = state.startMonth;
+      updateStartDayOptions();
+      elStartRank.value = state.startRank;
+      elStartScore.value = String(state.startScore);
+      elStartCycleDay.value = String(state.startCycleDay);
+      elStartSkip.value = String(Math.min(SKIP_MAX, Math.max(0, Number(state.startSkipCount) || 0)));
+      elMonthlyGrant.value = String(state.monthlyAutoGrant || 0);
+      elWeekStart.value = String(state.weekStart);
+
+      const [y, m] = state.startMonth.split('-').map(Number);
+      elSetupSummaryPill.textContent = `${y}年${m}月${state.startDay}日〜 / ${state.startRank} (+${state.startScore}pt・${state.startCycleDay}日目・🎫${state.startSkipCount || 0})`;
+
+      // Sync Plan Tabs
+      document.getElementById('label-plan-A').textContent = state.planNames.A;
+      document.getElementById('label-plan-B').textContent = state.planNames.B;
+
+      const wrapA = document.getElementById('tab-wrap-A');
+      const wrapB = document.getElementById('tab-wrap-B');
+      if (state.activePlan === 'A') {
+        wrapA.className = 'flex items-center rounded-xl border-2 border-blue-600 bg-blue-50/70 p-1 transition';
+        wrapB.className = 'flex items-center rounded-xl border-2 border-slate-200 bg-white p-1 transition hover:border-slate-300';
+      } else {
+        wrapA.className = 'flex items-center rounded-xl border-2 border-slate-200 bg-white p-1 transition hover:border-slate-300';
+        wrapB.className = 'flex items-center rounded-xl border-2 border-rose-600 bg-rose-50/70 p-1 transition';
+      }
+
+      // Default event start date if empty
+      const evStartInput = document.getElementById('ev-start');
+      if (!evStartInput.value) {
+        const defaultStart = formatDateKey(y, m, state.startDay);
+        evStartInput.value = defaultStart;
+        document.getElementById('ev-end').value = addDaysStr(defaultStart, 6);
+      }
+    }
+
+    /**
+     * Core Simulation Engine for a single plan ('A' or 'B')
+     */
+    function simulatePlan(planKey) {
+      const entries = state.plans[planKey] || {};
+      const computedDays = {};
+      const activeDateList = [];
+
+      const [y1, m1] = state.startMonth.split('-').map(Number);
+      const m2Date = new Date(y1, m1, 1);
+      const y2 = m2Date.getFullYear();
+      const m2 = m2Date.getMonth() + 1;
+
+      const months = [
+        { year: y1, month: m1, days: getDaysInMonth(y1, m1) },
+        { year: y2, month: m2, days: getDaysInMonth(y2, m2) }
+      ];
+
+      let currentRankIdx = RANKS.indexOf(state.startRank);
+      if (currentRankIdx === -1) currentRankIdx = RANKS.indexOf('B1');
+
+      let currentScore = Number(state.startScore) || 0;
+      let currentCycleDay = Number(state.startCycleDay) || 1;
+      let currentSkipCount = Math.min(SKIP_MAX, Math.max(0, Number(state.startSkipCount) || 0));
+      const monthlyAutoGrant = Number(state.monthlyAutoGrant) || 0;
+      let started = false;
+
+      let nextDayTransition = null;
+
+      // Summary Counters
+      let rankUpCount = 0;
+      let rankKeepCount = 0;
+      let rankDownCount = 0;
+      let plus6Count = 0;
+      let plus4Count = 0;
+      let plus2Count = 0;
+      let skipUsedTotal = 0;
+      let skipGrantedTotal = 0;
+      let skipOverflowTotal = 0;
+      let skipShortageDays = 0;
+      const overflowList = []; // { dateKey, month, day, overflow }
+
+      for (let mi = 0; mi < months.length; mi++) {
+        const { year, month, days } = months[mi];
+        for (let d = 1; d <= days; d++) {
+          const dateKey = formatDateKey(year, month, d);
+
+          if (!started && mi === 0 && d === state.startDay) {
+            started = true;
+          }
+
+          if (!started) {
+            computedDays[dateKey] = { active: false, dateKey, year, month, day: d };
+            continue;
+          }
+
+          activeDateList.push(dateKey);
+
+          const entry = entries[dateKey] || { score: 0, skipGrant: 0, tag: '', memo: '' };
+          const inputScore = entry.score !== undefined ? entry.score : 0;
+          const manualGrant = Math.max(0, Number(entry.skipGrant) || 0);
+          const autoGrantToday = (d === 1 && monthlyAutoGrant > 0) ? monthlyAutoGrant : 0;
+          const totalGrantToday = manualGrant + autoGrantToday;
+          const tag = entry.tag || '';
+          const memo = entry.memo || '';
+
+          const rankBefore = RANKS[currentRankIdx];
+          const scoreBefore = currentScore;
+          const cycleDayBefore = currentCycleDay;
+          const skipBefore = currentSkipCount;
+          const startFromTransition = nextDayTransition;
+          nextDayTransition = null;
+
+          const isSkip = inputScore === 'SKIP';
+          const scoreAdded = isSkip ? 0 : Number(inputScore) || 0;
+          const scoreAfter = scoreBefore + scoreAdded;
+
+          // Skip Pass 10-cap & Overflow Calculation
+          let skipAfterGrantRaw = skipBefore + totalGrantToday;
+          let overflowToday = 0;
+          if (skipAfterGrantRaw > SKIP_MAX) {
+            overflowToday = skipAfterGrantRaw - SKIP_MAX;
+            skipAfterGrantRaw = SKIP_MAX;
+            skipOverflowTotal += overflowToday;
+            overflowList.push({ dateKey, month, day: d, overflow: overflowToday });
+          }
+
+          const skipAfter = skipAfterGrantRaw - (isSkip ? 1 : 0);
+          currentSkipCount = skipAfter;
+
+          if (totalGrantToday > 0) skipGrantedTotal += totalGrantToday;
+          if (isSkip) skipUsedTotal++;
+          if (skipAfter < 0) skipShortageDays++;
+
+          if (!isSkip) {
+            if (scoreAdded === 6) plus6Count++;
+            else if (scoreAdded === 4) plus4Count++;
+            else if (scoreAdded === 2) plus2Count++;
+          }
+
+          let outcome = 'CONTINUE';
+          let rankAfter = rankBefore;
+          let guaranteedDown = false;
+
+          if (isSkip) {
+            outcome = 'SKIP';
+          } else {
+            if (scoreAfter >= 18) {
+              outcome = 'UP';
+              rankUpCount++;
+              const newRankIdx = Math.min(RANKS.length - 1, currentRankIdx + 1);
+              rankAfter = RANKS[newRankIdx];
+              nextDayTransition = { type: 'UP', fromRank: rankBefore, toRank: rankAfter };
+              currentRankIdx = newRankIdx;
+              currentScore = 0;
+              currentCycleDay = 1;
+            } else if (currentCycleDay >= 7) {
+              if (scoreAfter >= 12 || currentRankIdx === 0) {
+                outcome = 'KEEP';
+                rankKeepCount++;
+                rankAfter = rankBefore;
+                nextDayTransition = { type: 'KEEP', fromRank: rankBefore, toRank: rankAfter };
+                currentScore = 0;
+                currentCycleDay = 1;
+              } else {
+                outcome = 'DOWN';
+                rankDownCount++;
+                const newRankIdx = Math.max(0, currentRankIdx - 1);
+                rankAfter = RANKS[newRankIdx];
+                nextDayTransition = { type: 'DOWN', fromRank: rankBefore, toRank: rankAfter };
+                currentRankIdx = newRankIdx;
+                currentScore = 0;
+                currentCycleDay = 1;
+              }
+            } else {
+              outcome = 'CONTINUE';
+              const remainingDaysAfterToday = 7 - currentCycleDay;
+              if (currentRankIdx > 0 && scoreAfter + remainingDaysAfterToday * 6 < 12) {
+                guaranteedDown = true;
+              }
+              currentScore = scoreAfter;
+              currentCycleDay = currentCycleDay + 1;
+            }
+          }
+
+          const remKeep = Math.max(0, 12 - scoreAfter);
+          const remUp = Math.max(0, 18 - scoreAfter);
+
+          computedDays[dateKey] = {
+            active: true,
+            dateKey,
+            year,
+            month,
+            day: d,
+            rankBefore,
+            rankAfter,
+            scoreBefore,
+            scoreAfter,
+            inputScore,
+            tag,
+            memo,
+            isSkip,
+            skipBefore,
+            skipAfter,
+            manualGrant,
+            autoGrantToday,
+            totalGrantToday,
+            overflowToday,
+            cycleDay: cycleDayBefore,
+            remKeep,
+            remUp,
+            outcome,
+            guaranteedDown,
+            startFromTransition
+          };
+        }
+      }
+
+      return {
+        months,
+        computedDays,
+        activeDateList,
+        summary: {
+          startRank: state.startRank,
+          endRank: RANKS[currentRankIdx],
+          endScore: currentScore,
+          rankUpCount,
+          rankKeepCount,
+          rankDownCount,
+          plus6Count,
+          plus4Count,
+          plus2Count,
+          skipFinal: currentSkipCount,
+          skipUsedTotal,
+          skipGrantedTotal,
+          skipOverflowTotal,
+          skipShortageDays,
+          overflowList
+        }
+      };
+    }
+
+    function recalculateAll() {
+      simResults.A = simulatePlan('A');
+      simResults.B = simulatePlan('B');
+      renderDashboard();
+      renderEventList();
+      renderCalendars();
+    }
+
+    /**
+     * Render Dashboard + Overflow Alert + Plan A vs B Comparison Table
+     */
+    function renderDashboard() {
+      const activeKey = state.activePlan;
+      const activeSim = simResults[activeKey];
+      const s = activeSim.summary;
+
+      const badge = document.getElementById('dash-active-badge');
+      badge.textContent = `表示中: ${state.planNames[activeKey]}`;
+      badge.className = activeKey === 'A'
+        ? 'px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-blue-600 text-white'
+        : 'px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-rose-600 text-white';
+
+      // Overflow Warning Banner
+      const alertBox = document.getElementById('dash-overflow-alert');
+      const alertTitle = document.getElementById('dash-overflow-title');
+      const alertList = document.getElementById('dash-overflow-list');
+      if (s.overflowList.length > 0) {
+        alertTitle.textContent = `⚠️ スキパ上限(10枚)溢れ警告：合計 ${s.skipOverflowTotal}枚ロスが発生します`;
+        alertList.innerHTML = s.overflowList.map(item =>
+          `<li>${item.month}月${item.day}日に <strong>${item.overflow}枚</strong> 溢れます</li>`
+        ).join('');
+        alertBox.classList.remove('hidden');
+      } else {
+        alertBox.classList.add('hidden');
+      }
+
+      // Active Plan Summary Cards
+      document.getElementById('dash-start-rank').textContent = s.startRank;
+      document.getElementById('dash-end-rank').textContent = s.endRank;
+      document.getElementById('dash-end-score').textContent = `+${s.endScore}pt`;
+      document.getElementById('dash-up-count').textContent = s.rankUpCount;
+      document.getElementById('dash-keep-count').textContent = s.rankKeepCount;
+      document.getElementById('dash-down-count').textContent = s.rankDownCount;
+      document.getElementById('dash-plus-total').textContent = `${s.plus6Count + s.plus4Count + s.plus2Count}日`;
+      document.getElementById('dash-plus-breakdown').textContent = `(+6:${s.plus6Count} / +4:${s.plus4Count} / +2:${s.plus2Count})`;
+
+      const elSkipCard = document.getElementById('dash-skip-card');
+      const elSkipFinal = document.getElementById('dash-skip-final');
+      const elSkipDetail = document.getElementById('dash-skip-detail');
+      const elShortageBadge = document.getElementById('dash-skip-shortage-badge');
+
+      elSkipFinal.textContent = `残 ${s.skipFinal}枚`;
+      elSkipDetail.textContent = `使用${s.skipUsedTotal} / 付与${s.skipGrantedTotal}`;
+
+      if (s.skipShortageDays > 0 || s.skipFinal < 0) {
+        elSkipCard.className = 'col-span-2 sm:col-span-1 rounded-xl bg-rose-50 border border-rose-300 p-3 flex flex-col justify-center transition';
+        elSkipFinal.className = 'text-xl font-extrabold text-rose-600';
+        elShortageBadge.classList.remove('hidden');
+      } else if (s.skipOverflowTotal > 0) {
+        elSkipCard.className = 'col-span-2 sm:col-span-1 rounded-xl bg-amber-50 border border-amber-300 p-3 flex flex-col justify-center transition';
+        elSkipFinal.className = 'text-xl font-extrabold text-amber-700';
+        elShortageBadge.classList.add('hidden');
+      } else {
+        elSkipCard.className = 'col-span-2 sm:col-span-1 rounded-xl bg-slate-50 border border-slate-200/70 p-3 flex flex-col justify-center transition';
+        elSkipFinal.className = 'text-xl font-extrabold text-slate-800';
+        elShortageBadge.classList.add('hidden');
+      }
+
+      // Comparison Table
+      const tbody = document.getElementById('comparison-tbody');
+      tbody.innerHTML = ['A', 'B'].map(key => {
+        const sum = simResults[key].summary;
+        const isCurrent = state.activePlan === key;
+        const rowBg = isCurrent ? (key === 'A' ? 'bg-blue-50/60' : 'bg-rose-50/60') : 'bg-white';
+        const dotColor = key === 'A' ? 'bg-blue-600' : 'bg-rose-600';
+        const overflowClass = sum.skipOverflowTotal > 0 ? 'text-amber-600 font-extrabold' : 'text-slate-500';
+        const shortageClass = sum.skipShortageDays > 0 ? 'text-rose-600 font-extrabold' : 'text-slate-500';
+        return `
+          <tr class="${rowBg}">
+            <td class="py-2 px-2.5 whitespace-nowrap">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full ${dotColor} shrink-0"></span>
+                <span class="font-extrabold text-slate-800">${escapeHtml(state.planNames[key])}</span>
+              </div>
+            </td>
+            <td class="py-2 px-2.5 whitespace-nowrap">
+              <span class="font-extrabold text-blue-700">${sum.endRank}</span>
+              <span class="text-[11px] text-slate-500 ml-0.5">(+${sum.endScore}pt)</span>
+            </td>
+            <td class="py-2 px-2.5 whitespace-nowrap">
+              <span class="text-emerald-600">↑${sum.rankUpCount}</span> /
+              <span class="text-blue-600">維${sum.rankKeepCount}</span> /
+              <span class="text-rose-600">↓${sum.rankDownCount}</span>
+            </td>
+            <td class="py-2 px-2.5 whitespace-nowrap ${sum.skipFinal < 0 ? 'text-rose-600 font-extrabold' : 'text-slate-800'}">
+              ${sum.skipFinal}枚
+            </td>
+            <td class="py-2 px-2.5 whitespace-nowrap text-slate-700">${sum.skipUsedTotal}枚</td>
+            <td class="py-2 px-2.5 whitespace-nowrap ${overflowClass}">${sum.skipOverflowTotal > 0 ? `⚠️${sum.skipOverflowTotal}枚` : '0枚'}</td>
+            <td class="py-2 px-2.5 whitespace-nowrap ${shortageClass}">${sum.skipShortageDays > 0 ? `⚠️${sum.skipShortageDays}日` : '0日'}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Render Registered Events List
+     */
+    function renderEventList() {
+      document.getElementById('event-count-pill').textContent = `${state.events.length}件`;
+      const container = document.getElementById('event-list-container');
+      if (state.events.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-400">登録されているイベントはありません。</p>`;
+        return;
+      }
+      container.innerHTML = state.events.map(ev => {
+        const col = EVENT_COLORS[ev.color] || EVENT_COLORS.red;
+        return `
+          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border ${col.pill}">
+            <div class="min-w-0">
+              <span class="text-xs font-extrabold truncate block">${escapeHtml(ev.name)}</span>
+              <span class="text-[11px] opacity-80 font-semibold">${ev.start} 〜 ${ev.end}</span>
+            </div>
+            <button type="button" data-del-ev="${ev.id}" class="del-ev-btn p-1.5 rounded-lg hover:bg-black/10 transition shrink-0" title="削除">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.del-ev-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.delEv;
+          state.events = state.events.filter(e => e.id !== id);
+          saveState();
+          recalculateAll();
+          showToast('イベントを削除しました', 'info');
+        });
+      });
+    }
+
+    // Helper: Get tag visual classes
+    function getTagClasses(tagLabel) {
+      const found = PRESET_TAGS.find(t => t.label === tagLabel);
+      if (found) return `${found.bg} ${found.text}`;
+      return 'bg-indigo-100 text-indigo-800';
+    }
+
+    /**
+     * Render 2 Stacked Monthly Calendars
+     */
+    function renderCalendars() {
+      const activeSim = simResults[state.activePlan];
+      const { months, computedDays } = activeSim;
+      elCalendarsContainer.innerHTML = '';
+
+      const orderedDows = [];
+      for (let i = 0; i < 7; i++) {
+        orderedDows.push((state.weekStart + i) % 7);
+      }
+
+      months.forEach((mObj, idx) => {
+        const { year, month, days } = mObj;
+        const section = document.createElement('section');
+        section.className = 'bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden';
+
+        const header = document.createElement('div');
+        header.className = 'px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between';
+        header.innerHTML = `
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-lg ${state.activePlan === 'A' ? 'bg-blue-600' : 'bg-rose-600'} text-white text-[11px] font-extrabold">${idx + 1}ヶ月目</span>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">${year}年 ${month}月</h2>
+          </div>
+          <span class="text-[11px] font-semibold text-slate-500">日付タップで入力</span>
+        `;
+        section.appendChild(header);
+
+        const dowRow = document.createElement('div');
+        dowRow.className = 'grid grid-cols-7 border-b border-slate-200 bg-slate-50/70';
+        orderedDows.forEach(dow => {
+          const cell = document.createElement('div');
+          let colorClass = 'text-slate-500';
+          if (dow === 0) colorClass = 'text-rose-600';
+          else if (dow === 6) colorClass = 'text-blue-600';
+          else if (dow === 2) colorClass = 'text-blue-700';
+          cell.className = `py-1.5 text-center text-[11px] font-bold ${colorClass}`;
+          cell.textContent = WEEKDAYS_JA[dow];
+          dowRow.appendChild(cell);
+        });
+        section.appendChild(dowRow);
+
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-7 divide-x divide-y divide-slate-100 border-b border-slate-100';
+
+        const firstDow = new Date(year, month - 1, 1).getDay();
+        const leadingBlanks = (firstDow - state.weekStart + 7) % 7;
+        for (let b = 0; b < leadingBlanks; b++) {
+          const blank = document.createElement('div');
+          blank.className = 'bg-slate-50/60 min-h-[112px] sm:min-h-[132px]';
+          grid.appendChild(blank);
+        }
+
+        for (let d = 1; d <= days; d++) {
+          const dateKey = formatDateKey(year, month, d);
+          const info = computedDays[dateKey];
+          const dow = new Date(year, month - 1, d).getDay();
+
+          // Find events covering this day
+          const dayEvents = state.events.filter(ev => dateKey >= ev.start && dateKey <= ev.end);
+
+          const cell = document.createElement('button');
+          cell.type = 'button';
+          cell.className = 'text-left align-top p-1 sm:p-1.5 min-h-[112px] sm:min-h-[132px] flex flex-col justify-between transition relative focus:outline-none overflow-hidden';
+
+          // Event Color Bars at top of cell
+          const eventBarsHtml = dayEvents.length > 0
+            ? `<div class="w-full space-y-0.5 mb-1">${dayEvents.map(ev => {
+                const col = EVENT_COLORS[ev.color] || EVENT_COLORS.red;
+                const isStart = dateKey === ev.start;
+                return `<div class="${col.bar} text-[8px] sm:text-[9.5px] font-extrabold px-1 py-0.5 rounded truncate leading-none" title="${escapeHtml(ev.name)}">${isStart ? '★' : ''}${escapeHtml(ev.name)}</div>`;
+              }).join('')}</div>`
+            : '';
+
+          if (!info || !info.active) {
+            cell.disabled = true;
+            cell.className += ' bg-slate-50/70 opacity-50 cursor-default';
+            cell.innerHTML = `<div class="w-full">${eventBarsHtml}<div class="text-[11px] font-bold text-slate-400">${d}</div></div>`;
+            grid.appendChild(cell);
+            continue;
+          }
+
+          // Active Cell Background
+          let bgClass = 'bg-white hover:bg-blue-50/50 active:bg-blue-100/50';
+          if (info.skipAfter < 0) bgClass = 'bg-rose-50/90 ring-2 ring-inset ring-rose-500 hover:bg-rose-50';
+          else if (info.outcome === 'UP') bgClass = 'bg-emerald-50/60 hover:bg-emerald-50';
+          else if (info.outcome === 'DOWN') bgClass = 'bg-rose-50/70 hover:bg-rose-50';
+          else if (info.isSkip) bgClass = 'bg-purple-50/40 hover:bg-purple-50/80';
+          else if (info.startFromTransition && info.startFromTransition.type === 'DOWN') bgClass = 'bg-rose-50/30 hover:bg-rose-50/60';
+          else if (info.startFromTransition && info.startFromTransition.type === 'UP') bgClass = 'bg-emerald-50/30 hover:bg-emerald-50/60';
+
+          cell.className += ` ${bgClass} cursor-pointer`;
+          cell.addEventListener('click', () => openDayModal(dateKey));
+
+          let dayNumColor = 'text-slate-800';
+          if (dow === 0) dayNumColor = 'text-rose-600';
+          else if (dow === 6) dayNumColor = 'text-blue-600';
+
+          // Score Badge
+          let scoreBadge = '';
+          if (info.isSkip) {
+            scoreBadge = `<span class="px-1 py-0.5 rounded bg-purple-600 text-white text-[9px] sm:text-[10px] font-extrabold leading-none">SKIP</span>`;
+          } else if (info.inputScore === 6) {
+            scoreBadge = `<span class="px-1 py-0.5 rounded bg-rose-600 text-white text-[9px] sm:text-[10px] font-extrabold leading-none">+6</span>`;
+          } else if (info.inputScore === 4) {
+            scoreBadge = `<span class="px-1 py-0.5 rounded bg-orange-500 text-white text-[9px] sm:text-[10px] font-extrabold leading-none">+4</span>`;
+          } else if (info.inputScore === 2) {
+            scoreBadge = `<span class="px-1 py-0.5 rounded bg-blue-600 text-white text-[9px] sm:text-[10px] font-extrabold leading-none">+2</span>`;
+          } else if (info.inputScore === 1) {
+            scoreBadge = `<span class="px-1 py-0.5 rounded bg-emerald-600 text-white text-[9px] sm:text-[10px] font-extrabold leading-none">+1</span>`;
+          }
+
+          const topRowHtml = `
+            <div class="w-full flex items-center justify-between gap-0.5">
+              <span class="text-[11px] sm:text-xs font-extrabold ${dayNumColor}">${d}</span>
+              ${scoreBadge}
+            </div>
+          `;
+
+          // Tag Badge
+          const tagHtml = info.tag
+            ? `<div class="mt-0.5 inline-block max-w-full px-1 py-0.5 rounded ${getTagClasses(info.tag)} text-[8px] sm:text-[9.5px] font-extrabold truncate leading-none">${escapeHtml(info.tag)}</div>`
+            : '';
+
+          // Grant & Overflow Badges
+          let skipBadgesHtml = '';
+          if (info.totalGrantToday > 0 || info.overflowToday > 0) {
+            skipBadgesHtml = `<div class="mt-0.5 flex flex-wrap gap-0.5">`;
+            if (info.totalGrantToday > 0) {
+              skipBadgesHtml += `<span class="px-1 py-0.5 rounded bg-teal-100 text-teal-800 text-[8px] sm:text-[9px] font-extrabold leading-none">🎫+${info.totalGrantToday}</span>`;
+            }
+            if (info.overflowToday > 0) {
+              skipBadgesHtml += `<span class="px-1 py-0.5 rounded bg-amber-100 border border-amber-300 text-amber-800 text-[8px] sm:text-[9px] font-extrabold leading-none">⚠️溢れ${info.overflowToday}</span>`;
+            }
+            skipBadgesHtml += `</div>`;
+          }
+
+          // Start-From Transition Highlight
+          let startFromHtml = '';
+          if (info.startFromTransition) {
+            if (info.startFromTransition.type === 'DOWN') {
+              startFromHtml = `<div class="mt-0.5 px-1 py-0.5 rounded bg-rose-100 border border-rose-200 text-rose-700 text-[8.5px] sm:text-[9.5px] font-extrabold leading-tight truncate">↓${info.rankBefore} 0pt〜</div>`;
+            } else if (info.startFromTransition.type === 'UP') {
+              startFromHtml = `<div class="mt-0.5 px-1 py-0.5 rounded bg-emerald-100 border border-emerald-200 text-emerald-700 text-[8.5px] sm:text-[9.5px] font-extrabold leading-tight truncate">↑${info.rankBefore} 0pt〜</div>`;
+            }
+          }
+
+          // Rank, Cycle & Cumulative Score
+          const cycleText = info.isSkip ? '延長' : `${info.cycleDay}/7`;
+          const rankRowHtml = `
+            <div class="mt-0.5 flex items-center justify-between gap-0.5 text-[9px] sm:text-[10.5px] font-bold text-slate-700 leading-tight">
+              <span class="text-blue-700">${info.rankBefore}<span class="text-slate-400 font-semibold ml-0.5">(${cycleText})</span></span>
+              <span class="text-slate-600 font-extrabold">${info.scoreAfter}pt</span>
+            </div>
+          `;
+
+          const memoHtml = info.memo
+            ? `<div class="mt-0.5 text-[8px] sm:text-[9.5px] text-slate-600 bg-slate-100 rounded px-1 py-0.5 truncate leading-tight">${escapeHtml(info.memo)}</div>`
+            : '';
+
+          // Skip Pass Balance
+          let skipRemainHtml = '';
+          if (info.skipAfter < 0) {
+            skipRemainHtml = `<div class="mt-0.5 px-1 py-0.5 rounded bg-rose-600 text-white text-[8px] sm:text-[9px] font-extrabold text-center leading-tight">🎫残${info.skipAfter} 不足</div>`;
+          } else {
+            skipRemainHtml = `<div class="mt-0.5 text-[8px] sm:text-[9px] font-bold text-purple-600 leading-tight">🎫残${info.skipAfter}</div>`;
+          }
+
+          // Bottom Outcome or Remaining Points
+          let bottomHtml = '';
+          if (info.outcome === 'UP') {
+            bottomHtml = `<div class="mt-0.5 px-1 py-0.5 rounded bg-emerald-600 text-white text-[8.5px] sm:text-[9.5px] font-extrabold text-center leading-tight">↑昇格 ${info.rankBefore}→${info.rankAfter}</div>`;
+          } else if (info.outcome === 'DOWN') {
+            bottomHtml = `<div class="mt-0.5 px-1 py-0.5 rounded bg-rose-600 text-white text-[8.5px] sm:text-[9.5px] font-extrabold text-center leading-tight">↓ダウン ${info.rankBefore}→${info.rankAfter}</div>`;
+          } else if (info.outcome === 'KEEP') {
+            bottomHtml = `<div class="mt-0.5 px-1 py-0.5 rounded bg-blue-100 text-blue-800 text-[8.5px] sm:text-[9.5px] font-extrabold text-center leading-tight">維持確定 (${info.scoreAfter}pt)</div>`;
+          } else {
+            const remText = info.remKeep === 0
+              ? `<span class="text-emerald-600 font-bold">維持OK</span> <span class="text-slate-500">昇${info.remUp}</span>`
+              : `<span class="text-slate-500">昇${info.remUp}</span>/<span class="text-blue-700 font-bold">維${info.remKeep}</span>`;
+            const warnHtml = info.guaranteedDown
+              ? `<div class="text-[8px] sm:text-[9px] font-extrabold text-rose-600 bg-rose-100 rounded px-1 text-center leading-tight mb-0.5">ダウン確定</div>`
+              : '';
+            bottomHtml = `
+              <div class="mt-0.5 pt-0.5 border-t border-slate-100 w-full">
+                ${warnHtml}
+                <div class="text-[8.5px] sm:text-[9.5px] leading-tight tracking-tight truncate">${remText}</div>
+              </div>
+            `;
+          }
+
+          cell.innerHTML = `
+            <div class="w-full">
+              ${eventBarsHtml}
+              ${topRowHtml}
+              ${tagHtml}
+              ${skipBadgesHtml}
+              ${startFromHtml}
+              ${rankRowHtml}
+              ${memoHtml}
+            </div>
+            <div class="w-full">
+              ${skipRemainHtml}
+              ${bottomHtml}
+            </div>
+          `;
+          grid.appendChild(cell);
+        }
+
+        const totalCells = leadingBlanks + days;
+        const trailingBlanks = (7 - (totalCells % 7)) % 7;
+        for (let t = 0; t < trailingBlanks; t++) {
+          const blank = document.createElement('div');
+          blank.className = 'bg-slate-50/60 min-h-[112px] sm:min-h-[132px]';
+          grid.appendChild(blank);
+        }
+
+        section.appendChild(grid);
+        elCalendarsContainer.appendChild(section);
+      });
+    }
+
+    /**
+     * Day Input Modal Logic
+     */
+    const elDayModal = document.getElementById('day-modal');
+    const elModalMemo = document.getElementById('modal-memo-input');
+    const elModalGrantInput = document.getElementById('modal-grant-input');
+    const elModalCustomTag = document.getElementById('modal-custom-tag');
+
+    function openDayModal(dateKey) {
+      const activeSim = simResults[state.activePlan];
+      if (!activeSim.computedDays[dateKey] || !activeSim.computedDays[dateKey].active) return;
+      currentModalDate = dateKey;
+      renderModalContent();
+      elDayModal.classList.remove('hidden');
+      elDayModal.classList.add('flex');
+    }
+
+    function closeDayModal() {
+      elDayModal.classList.add('hidden');
+      elDayModal.classList.remove('flex');
+      currentModalDate = null;
+    }
+
+    function renderModalContent() {
+      const activeSim = simResults[state.activePlan];
+      const info = activeSim.computedDays[currentModalDate];
+      if (!info) return;
+
+      const dow = WEEKDAYS_JA[new Date(info.year, info.month - 1, info.day).getDay()];
+      document.getElementById('modal-date-title').textContent = `${info.year}年${info.month}月${info.day}日 (${dow}) [${state.planNames[state.activePlan]}]`;
+      document.getElementById('modal-rank-subtitle').textContent = info.isSkip
+        ? `${info.rankBefore} ランク・スキップ延長日 (${info.cycleDay}日目を維持)`
+        : `${info.rankBefore} ランク・${info.cycleDay}日目 / 7日`;
+
+      document.getElementById('modal-score-before').textContent = `+${info.scoreBefore} pt`;
+      document.getElementById('modal-score-after').textContent = `+${info.scoreAfter} pt`;
+
+      // Skip Pass Preview
+      document.getElementById('modal-skip-before').textContent = `${info.skipBefore}枚`;
+      const elSkipAfter = document.getElementById('modal-skip-after');
+      if (info.skipAfter < 0) {
+        elSkipAfter.textContent = `${info.skipAfter}枚 (不足!)`;
+        elSkipAfter.className = 'font-extrabold text-rose-600 text-sm';
+      } else {
+        elSkipAfter.textContent = `${info.skipAfter}枚`;
+        elSkipAfter.className = 'font-extrabold text-purple-700 text-sm';
+      }
+
+      // Overflow Warning in Modal
+      const elOverflowBanner = document.getElementById('modal-overflow-banner');
+      if (info.overflowToday > 0) {
+        elOverflowBanner.textContent = `⚠️ 上限10枚超過！ この日の付与で ${info.overflowToday}枚 溢れてロスになります`;
+        elOverflowBanner.classList.remove('hidden');
+      } else {
+        elOverflowBanner.classList.add('hidden');
+      }
+
+      // Auto grant note
+      const elAutoNote = document.getElementById('modal-auto-grant-note');
+      if (info.autoGrantToday > 0) {
+        elAutoNote.textContent = `毎月1日自動 +${info.autoGrantToday}枚 含む`;
+        elAutoNote.classList.remove('hidden');
+      } else {
+        elAutoNote.classList.add('hidden');
+      }
+
+      // Grant buttons & input
+      const currentGrant = info.manualGrant || 0;
+      elModalGrantInput.value = String(currentGrant);
+      document.querySelectorAll('.grant-btn').forEach(btn => {
+        const isSelected = Number(btn.dataset.grant) === currentGrant;
+        btn.className = isSelected
+          ? 'grant-btn py-2 rounded-lg border font-bold text-xs transition bg-teal-600 text-white border-teal-600 shadow-sm'
+          : 'grant-btn py-2 rounded-lg border font-bold text-xs transition bg-white text-teal-800 border-teal-200 hover:bg-teal-50';
+      });
+
+      // Remaining Info
+      const remEl = document.getElementById('modal-remaining-info');
+      if (info.outcome === 'UP') {
+        remEl.textContent = '昇格達成！';
+        remEl.className = 'font-extrabold text-emerald-600';
+      } else if (info.remKeep === 0) {
+        remEl.textContent = `維持OK / 昇格まで残 ${info.remUp} pt`;
+        remEl.className = 'font-bold text-emerald-600';
+      } else {
+        remEl.textContent = `維持まで残 ${info.remKeep} pt / 昇格まで残 ${info.remUp} pt`;
+        remEl.className = 'font-bold text-slate-700';
+      }
+
+      // Rank Event Banner
+      const banner = document.getElementById('modal-event-banner');
+      banner.className = 'hidden rounded-lg px-2.5 py-1.5 text-xs font-bold text-center';
+      if (info.outcome === 'UP') {
+        banner.textContent = `🎉 昇格確定！ 翌日から ${info.rankAfter} (0pt〜) がスタートします`;
+        banner.classList.remove('hidden');
+        banner.classList.add('bg-emerald-100', 'text-emerald-700');
+      } else if (info.outcome === 'DOWN') {
+        banner.textContent = `⚠️ ランクダウン (${info.rankBefore}→${info.rankAfter}) 翌日から ${info.rankAfter} (0pt〜) です`;
+        banner.classList.remove('hidden');
+        banner.classList.add('bg-rose-100', 'text-rose-700');
+      } else if (info.outcome === 'KEEP') {
+        banner.textContent = `✨ ランク維持確定！ 翌日から ${info.rankAfter} (0pt〜) の新サイクルです`;
+        banner.classList.remove('hidden');
+        banner.classList.add('bg-blue-100', 'text-blue-700');
+      } else if (info.guaranteedDown) {
+        banner.textContent = `⚠️ 残り日数すべて+6でも維持(12pt)に届かないためダウン確定です`;
+        banner.classList.remove('hidden');
+        banner.classList.add('bg-rose-100', 'text-rose-700');
+      } else if (info.startFromTransition && info.startFromTransition.type === 'DOWN') {
+        banner.textContent = `↓ランクダウン後スタート: ${info.rankBefore} 0pt〜 (維持12 / 昇格18)`;
+        banner.classList.remove('hidden');
+        banner.classList.add('bg-rose-50', 'text-rose-700', 'border', 'border-rose-200');
+      }
+
+      // Score Buttons Highlight
+      const currentVal = String(info.inputScore);
+      document.querySelectorAll('.score-btn').forEach(btn => {
+        const val = btn.dataset.score;
+        const isSelected = val === currentVal;
+        btn.className = 'score-btn py-2.5 rounded-xl border-2 font-extrabold text-sm transition flex flex-col items-center justify-center';
+        if (val === '0') {
+          btn.className += isSelected ? ' bg-slate-800 text-white border-slate-800 shadow-sm' : ' bg-white text-slate-600 border-slate-200 hover:bg-slate-50';
+        } else if (val === '1') {
+          btn.className += isSelected ? ' bg-emerald-600 text-white border-emerald-600 shadow-sm' : ' bg-emerald-50/50 text-emerald-700 border-emerald-200 hover:bg-emerald-50';
+        } else if (val === '2') {
+          btn.className += isSelected ? ' bg-blue-600 text-white border-blue-600 shadow-sm' : ' bg-blue-50/60 text-blue-700 border-blue-200 hover:bg-blue-100/60';
+        } else if (val === '4') {
+          btn.className += isSelected ? ' bg-orange-500 text-white border-orange-500 shadow-sm' : ' bg-orange-50/60 text-orange-700 border-orange-200 hover:bg-orange-100/60';
+        } else if (val === '6') {
+          btn.className += isSelected ? ' bg-rose-600 text-white border-rose-600 shadow-sm' : ' bg-rose-50/60 text-rose-700 border-rose-200 hover:bg-rose-100/60';
+        } else if (val === 'SKIP') {
+          btn.className += isSelected ? ' bg-purple-600 text-white border-purple-600 shadow-sm' : ' bg-purple-50/60 text-purple-700 border-purple-200 hover:bg-purple-100/60';
+        }
+      });
+
+      // Preset Tags Highlight & Custom Tag Input
+      const curTag = info.tag || '';
+      elModalCustomTag.value = curTag;
+      document.querySelectorAll('.tag-preset-btn').forEach(btn => {
+        const isSelected = btn.dataset.tag === curTag;
+        if (isSelected) {
+          btn.className = `tag-preset-btn px-2.5 py-1 rounded-lg text-xs font-extrabold border border-transparent shadow-sm transition ${getTagClasses(curTag)}`;
+        } else {
+          btn.className = 'tag-preset-btn px-2.5 py-1 rounded-lg text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-blue-50 transition';
+        }
+      });
+
+      elModalMemo.value = info.memo || '';
+
+      // Prev / Next Day Buttons
+      const idx = activeSim.activeDateList.indexOf(currentModalDate);
+      document.getElementById('modal-prev-day').disabled = idx <= 0;
+      document.getElementById('modal-prev-day').classList.toggle('opacity-30', idx <= 0);
+      document.getElementById('modal-next-day').disabled = idx === -1 || idx >= activeSim.activeDateList.length - 1;
+      document.getElementById('modal-next-day').classList.toggle('opacity-30', idx === -1 || idx >= activeSim.activeDateList.length - 1);
+    }
+
+    function updateEntry(dateKey, patch) {
+      if (!dateKey) return;
+      const entries = state.plans[state.activePlan];
+      const prev = entries[dateKey] || { score: 0, skipGrant: 0, tag: '', memo: '' };
+      const next = {
+        score: patch.score !== undefined ? patch.score : prev.score,
+        skipGrant: patch.skipGrant !== undefined ? Math.max(0, Number(patch.skipGrant) || 0) : (prev.skipGrant || 0),
+        tag: patch.tag !== undefined ? patch.tag : (prev.tag || ''),
+        memo: patch.memo !== undefined ? patch.memo : (prev.memo || '')
+      };
+
+      if (next.score === 0 && next.skipGrant === 0 && !next.tag.trim() && !next.memo.trim()) {
+        delete entries[dateKey];
+      } else {
+        entries[dateKey] = next;
+      }
+      saveState();
+      recalculateAll();
+      if (currentModalDate === dateKey) {
+        renderModalContent();
+      }
+    }
+
+    /**
+     * Event Listeners
+     */
+    // Plan Tabs
+    document.getElementById('btn-tab-A').addEventListener('click', () => {
+      if (state.activePlan === 'A') return;
+      state.activePlan = 'A';
+      saveState();
+      syncInputsFromState();
+      recalculateAll();
+    });
+    document.getElementById('btn-tab-B').addEventListener('click', () => {
+      if (state.activePlan === 'B') return;
+      state.activePlan = 'B';
+      saveState();
+      syncInputsFromState();
+      recalculateAll();
+    });
+
+    // Plan Rename Modal
+    const elRenameModal = document.getElementById('rename-modal');
+    const elRenameInput = document.getElementById('rename-input');
+    function openRenameModal(planKey) {
+      renamingPlanKey = planKey;
+      document.getElementById('rename-modal-title').textContent = `プラン${planKey}の名前を変更`;
+      elRenameInput.value = state.planNames[planKey];
+      elRenameModal.classList.remove('hidden');
+      elRenameModal.classList.add('flex');
+      elRenameInput.focus();
+    }
+    document.getElementById('btn-rename-A').addEventListener('click', () => openRenameModal('A'));
+    document.getElementById('btn-rename-B').addEventListener('click', () => openRenameModal('B'));
+    document.getElementById('rename-cancel-btn').addEventListener('click', () => {
+      elRenameModal.classList.add('hidden');
+      elRenameModal.classList.remove('flex');
+    });
+    document.getElementById('rename-save-btn').addEventListener('click', () => {
+      const val = elRenameInput.value.trim();
+      if (val && renamingPlanKey) {
+        state.planNames[renamingPlanKey] = val;
+        saveState();
+        syncInputsFromState();
+        renderDashboard();
+        showToast('プラン名を変更しました', 'success');
+      }
+      elRenameModal.classList.add('hidden');
+      elRenameModal.classList.remove('flex');
+    });
+
+    // Copy A <-> B
+    document.getElementById('btn-copy-A-to-B').addEventListener('click', () => {
+      state.plans.B = JSON.parse(JSON.stringify(state.plans.A));
+      saveState();
+      recalculateAll();
+      showToast(`${state.planNames.A} → ${state.planNames.B} にコピーしました`, 'success');
+    });
+    document.getElementById('btn-copy-B-to-A').addEventListener('click', () => {
+      state.plans.A = JSON.parse(JSON.stringify(state.plans.B));
+      saveState();
+      recalculateAll();
+      showToast(`${state.planNames.B} → ${state.planNames.A} にコピーしました`, 'success');
+    });
+
+    // Collapsible Panels
+    document.getElementById('toggle-setup-btn').addEventListener('click', () => {
+      document.getElementById('setup-panel-body').classList.toggle('hidden');
+      document.getElementById('setup-chevron').classList.toggle('rotate-180');
+    });
+    document.getElementById('toggle-event-btn').addEventListener('click', () => {
+      document.getElementById('event-panel-body').classList.toggle('hidden');
+      document.getElementById('event-chevron').classList.toggle('rotate-180');
+    });
+
+    // Setup Inputs
+    elStartMonth.addEventListener('change', (e) => {
+      if (!e.target.value) return;
+      state.startMonth = e.target.value;
+      updateStartDayOptions();
+      syncInputsFromState();
+      saveState();
+      recalculateAll();
+    });
+    elStartDay.addEventListener('change', (e) => {
+      state.startDay = Number(e.target.value);
+      syncInputsFromState();
+      saveState();
+      recalculateAll();
+    });
+    elStartRank.addEventListener('change', (e) => {
+      state.startRank = e.target.value;
+      syncInputsFromState();
+      saveState();
+      recalculateAll();
+    });
+    elStartScore.addEventListener('change', (e) => {
+      state.startScore = Number(e.target.value);
+      syncInputsFromState();
+      saveState();
+      recalculateAll();
+    });
+    elStartCycleDay.addEventListener('change', (e) => {
+      state.startCycleDay = Number(e.target.value);
+      syncInputsFromState();
+      saveState();
+      recalculateAll();
+    });
+    elStartSkip.addEventListener('input', (e) => {
+      state.startSkipCount = Math.min(SKIP_MAX, Math.max(0, Number(e.target.value) || 0));
+      syncInputsFromState();
+      saveState();
+      recalculateAll();
+    });
+    document.getElementById('btn-start-skip-minus').addEventListener('click', () => {
+      state.startSkipCount = Math.max(0, (Number(state.startSkipCount) || 0) - 1);
+      syncInputsFromState();
+      saveState();
+      recalculateAll();
+    });
+    document.getElementById('btn-start-skip-plus').addEventListener('click', () => {
+      state.startSkipCount = Math.min(SKIP_MAX, (Number(state.startSkipCount) || 0) + 1);
+      syncInputsFromState();
+      saveState();
+      recalculateAll();
+    });
+    elMonthlyGrant.addEventListener('change', (e) => {
+      state.monthlyAutoGrant = Number(e.target.value) || 0;
+      saveState();
+      recalculateAll();
+    });
+    elWeekStart.addEventListener('change', (e) => {
+      state.weekStart = Number(e.target.value);
+      saveState();
+      recalculateAll();
+    });
+
+    // Event Period Form Logic
+    const elEvStart = document.getElementById('ev-start');
+    const elEvEnd = document.getElementById('ev-end');
+
+    // Auto-set 7 days when start date changes
+    elEvStart.addEventListener('change', () => {
+      if (elEvStart.value) {
+        elEvEnd.value = addDaysStr(elEvStart.value, 6);
+      }
+    });
+
+    // Helper button: snap to Tuesday〜Monday (7 days)
+    document.getElementById('btn-ev-tue-mon').addEventListener('click', () => {
+      if (!elEvStart.value) return;
+      const [y, m, d] = elEvStart.value.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const dow = dt.getDay(); // 0=Sun..2=Tue
+      const diffToTue = (2 - dow + 7) % 7;
+      const tueStr = addDaysStr(elEvStart.value, diffToTue);
+      elEvStart.value = tueStr;
+      elEvEnd.value = addDaysStr(tueStr, 6);
+      showToast('火曜〜翌週月曜(7日間)に調整しました', 'info');
+    });
+
+    // Event Color Picker
+    document.querySelectorAll('.ev-color-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedEventColor = btn.dataset.color;
+        document.querySelectorAll('.ev-color-btn').forEach(b => {
+          b.classList.remove('ring-2', 'ring-offset-2', 'ring-slate-800', 'ring-rose-500');
+        });
+        btn.classList.add('ring-2', 'ring-offset-2', 'ring-slate-800');
+      });
+    });
+
+    // Add Event
+    document.getElementById('btn-ev-add').addEventListener('click', () => {
+      const name = document.getElementById('ev-name').value.trim();
+      const start = elEvStart.value;
+      const end = elEvEnd.value;
+      if (!name) {
+        showToast('イベント名を入力してください', 'error');
+        return;
+      }
+      if (!start || !end || end < start) {
+        showToast('開始日と終了日を正しく設定してください', 'error');
+        return;
+      }
+      state.events.push({
+        id: 'ev_' + Date.now(),
+        name,
+        start,
+        end,
+        color: selectedEventColor
+      });
+      document.getElementById('ev-name').value = '';
+      saveState();
+      recalculateAll();
+      showToast(`イベント「${name}」を追加しました`, 'success');
+    });
+
+    // Day Modal Controls
+    document.querySelectorAll('.score-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!currentModalDate) return;
+        const raw = btn.dataset.score;
+        updateEntry(currentModalDate, { score: raw === 'SKIP' ? 'SKIP' : Number(raw) });
+      });
+    });
+
+    document.querySelectorAll('.grant-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!currentModalDate) return;
+        updateEntry(currentModalDate, { skipGrant: Number(btn.dataset.grant) });
+      });
+    });
+
+    elModalGrantInput.addEventListener('input', (e) => {
+      if (!currentModalDate) return;
+      updateEntry(currentModalDate, { skipGrant: Math.max(0, Number(e.target.value) || 0) });
+    });
+    document.getElementById('modal-grant-minus').addEventListener('click', () => {
+      if (!currentModalDate) return;
+      const cur = (state.plans[state.activePlan][currentModalDate] && state.plans[state.activePlan][currentModalDate].skipGrant) || 0;
+      updateEntry(currentModalDate, { skipGrant: Math.max(0, cur - 1) });
+    });
+    document.getElementById('modal-grant-plus').addEventListener('click', () => {
+      if (!currentModalDate) return;
+      const cur = (state.plans[state.activePlan][currentModalDate] && state.plans[state.activePlan][currentModalDate].skipGrant) || 0;
+      updateEntry(currentModalDate, { skipGrant: Math.min(20, cur + 1) });
+    });
+
+    elModalCustomTag.addEventListener('input', (e) => {
+      if (!currentModalDate) return;
+      updateEntry(currentModalDate, { tag: e.target.value });
+    });
+    document.getElementById('modal-tag-clear').addEventListener('click', () => {
+      if (!currentModalDate) return;
+      updateEntry(currentModalDate, { tag: '' });
+    });
+
+    elModalMemo.addEventListener('input', (e) => {
+      if (!currentModalDate) return;
+      updateEntry(currentModalDate, { memo: e.target.value });
+    });
+
+    document.getElementById('modal-prev-day').addEventListener('click', () => {
+      const list = simResults[state.activePlan].activeDateList;
+      const idx = list.indexOf(currentModalDate);
+      if (idx > 0) {
+        currentModalDate = list[idx - 1];
+        renderModalContent();
+      }
+    });
+    document.getElementById('modal-next-day').addEventListener('click', () => {
+      const list = simResults[state.activePlan].activeDateList;
+      const idx = list.indexOf(currentModalDate);
+      if (idx !== -1 && idx < list.length - 1) {
+        currentModalDate = list[idx + 1];
+        renderModalContent();
+      }
+    });
+    document.getElementById('modal-close-btn').addEventListener('click', closeDayModal);
+    document.getElementById('modal-done-btn').addEventListener('click', closeDayModal);
+    elDayModal.addEventListener('click', (e) => {
+      if (e.target === elDayModal) closeDayModal();
+    });
+
+    // Backup / Restore Modal
+    const elBackupModal = document.getElementById('backup-modal');
+    const elBackupTextarea = document.getElementById('backup-json-area');
+
+    document.getElementById('btn-export-open').addEventListener('click', () => {
+      elBackupTextarea.value = JSON.stringify(state, null, 2);
+      elBackupModal.classList.remove('hidden');
+      elBackupModal.classList.add('flex');
+    });
+    document.getElementById('backup-close-btn').addEventListener('click', () => {
+      elBackupModal.classList.add('hidden');
+      elBackupModal.classList.remove('flex');
+    });
+    elBackupModal.addEventListener('click', (e) => {
+      if (e.target === elBackupModal) {
+        elBackupModal.classList.add('hidden');
+        elBackupModal.classList.remove('flex');
+      }
+    });
+
+    document.getElementById('btn-download-json').addEventListener('click', () => {
+      try {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `iriam_schedule_${state.startMonth}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('JSONファイルを保存しました', 'success');
+      } catch (e) {
+        showToast('ファイル保存に失敗しました', 'error');
+      }
+    });
+
+    function applyImportedJson(rawText) {
+      try {
+        const parsed = JSON.parse(rawText);
+        if (!parsed || !parsed.startMonth || !RANKS.includes(parsed.startRank)) {
+          throw new Error('Invalid');
+        }
+        state = {
+          ...createDefaultState(),
+          ...parsed,
+          planNames: { A: 'プランA', B: 'プランB', ...(parsed.planNames || {}) },
+          plans: {
+            A: (parsed.plans && parsed.plans.A) ? parsed.plans.A : (parsed.entries || {}),
+            B: (parsed.plans && parsed.plans.B) ? parsed.plans.B : {}
+          },
+          events: Array.isArray(parsed.events) ? parsed.events : []
+        };
+        saveState();
+        syncInputsFromState();
+        recalculateAll();
+        elBackupModal.classList.add('hidden');
+        elBackupModal.classList.remove('flex');
+        showToast('スケジュールを復元しました', 'success');
+      } catch (e) {
+        showToast('JSONの形式が正しくありません', 'error');
+      }
+    }
+
+    document.getElementById('input-import-file').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => applyImportedJson(ev.target.result);
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('btn-copy-json').addEventListener('click', () => {
+      elBackupTextarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('JSONテキストをコピーしました', 'success');
+      } catch (e) {
+        showToast('コピーに失敗しました', 'error');
+      }
+    });
+
+    document.getElementById('btn-import-json').addEventListener('click', () => {
+      applyImportedJson(elBackupTextarea.value);
+    });
+
+    // Clear Confirmation Modal
+    const elClearModal = document.getElementById('clear-modal');
+    document.getElementById('btn-clear-open').addEventListener('click', () => {
+      elClearModal.classList.remove('hidden');
+      elClearModal.classList.add('flex');
+    });
+    document.getElementById('clear-cancel-btn').addEventListener('click', () => {
+      elClearModal.classList.add('hidden');
+      elClearModal.classList.remove('flex');
+    });
+    elClearModal.addEventListener('click', (e) => {
+      if (e.target === elClearModal) {
+        elClearModal.classList.add('hidden');
+        elClearModal.classList.remove('flex');
+      }
+    });
+    document.getElementById('clear-active-plan-btn').addEventListener('click', () => {
+      state.plans[state.activePlan] = {};
+      saveState();
+      recalculateAll();
+      elClearModal.classList.add('hidden');
+      elClearModal.classList.remove('flex');
+      showToast(`${state.planNames[state.activePlan]}の入力をクリアしました`, 'info');
+    });
+    document.getElementById('clear-all-btn').addEventListener('click', () => {
+      state = createDefaultState();
+      saveState();
+      syncInputsFromState();
+      recalculateAll();
+      elClearModal.classList.add('hidden');
+      elClearModal.classList.remove('flex');
+      showToast('すべてのデータを初期化しました', 'info');
+    });
+
+    // Initialize App
+    initDropdowns();
+    loadState();
+    syncInputsFromState();
+    recalculateAll();
+  </script>
+</body>
+</html>
